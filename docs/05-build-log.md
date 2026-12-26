@@ -25,3 +25,16 @@ Every real problem, and how it was fixed. So far these are design problems, foun
 ### 6. Two parts would have needed soldering
 **Problem:** The rule is no soldering. The first motor driver's listing didn't say its pins were soldered on (boards like it often come with loose pins), and the KW12 bumper switches have bare metal tabs.
 **Fix:** A TB6612 listed as "pre-soldered pin header version", and 3D-printer limit switch modules that come with their cables. The modules are small boards, so they screw under the front corners through a slot in the deck. That needed room, so the yaw servo moved up onto a printed riser and the bin got a bit smaller. It added $7.38.
+
+### 7. ROS 2 on Raspberry Pi OS
+**Problem:** The LitterBot will use ROS 2 (mapping, driving to a spot, connecting the motors, camera and litter finder), and
+Akshaj wanted to start learning it before the parts arrive. ROS 2 is made for Ubuntu, but the Pi 5 runs Raspberry Pi OS, with
+Pi AI and the smart home on it, so switching the whole Pi to Ubuntu wasn't an option.
+**Fix:** ROS 2 Jazzy (the long-term version, until May 2029) runs in a Docker box: `ros/Dockerfile` is the official
+`ros:jazzy-ros-base` image plus turtlesim. `setup.sh` is the LitterBot's one setup command: it checks there's 4 GB free,
+installs Docker, builds the box and checks ROS answers, with a ✅/❌ list at the end. `./ros.sh turtle`, `./ros.sh drive` and
+`./ros.sh` open it, with the Pi's network (`--net=host`, so programs in different terminals find each other) and its screen
+(only root may draw on it). The lessons are in [Learning ROS 2](06-ros.md).
+**Honest:** it was written and checked (bash's syntax check and shellcheck, no warnings), but not run yet: the computer it
+was written on has no Docker engine and can't reach the ROS package server. The first real run is on the Pi.
+

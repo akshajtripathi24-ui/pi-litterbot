@@ -40,6 +40,7 @@ An indoor robot that drives around a room, **spots litter with its camera, picks
 | 3 | [Wiring](docs/03-wiring.md) | Every wire and which Pi pin it goes to |
 | 4 | [Building it](docs/04-build.md) | Putting it together, step by step |
 | 5 | [Build log](docs/05-build-log.md) | The real problems that came up, and how they were fixed |
+| 6 | [Learning ROS 2](docs/06-ros.md) | ROS 2 in Docker with one command, and 4 turtlesim lessons (nodes, topics, commands, services) before the robot is built |
 
 There's also a Google Sheet with the same parts, prices, print list, wiring and build steps, which works out the total as you tick things off. Ask me (Akshaj) for the link.
 
@@ -51,6 +52,8 @@ There's also a Google Sheet with the same parts, prices, print list, wiring and 
 | `cad/plate.scad` | Lays every part out flat, for a picture |
 | `stl/` | The 17 parts, ready to slice |
 | `docs/` | The guides, and pictures of the design |
+| `setup.sh` | **The one setup command** (`bash setup.sh` on the Pi): for now, ROS 2 Jazzy in Docker for learning |
+| `ros/`, `ros.sh` | The ROS 2 box (Dockerfile), and `./ros.sh` to open it (`turtle`, `drive`, or a ROS terminal) |
 
 The code for the robot comes once the parts have arrived and each one has been tested.
 

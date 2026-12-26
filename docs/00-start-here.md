@@ -3,6 +3,7 @@
 The whole project as one checklist. Tick things off as you go.
 
 ## Plan
+- [ ] Set up ROS 2 and do the turtlesim lessons: `bash setup.sh` → [Learning ROS 2](06-ros.md)
 - [x] Pick every part (no soldering, about $150) → [Parts](01-parts.md)
 - [x] Design the 3D-printed chassis → [3D printing](02-printing.md)
 - [ ] Order the parts
